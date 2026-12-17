@@ -3,716 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mind Matters | Learning Disability & Counselling Centre — Kavanur, Malappuram</title>
-  <style>
-    :root {
-      --primary: #1b4332;
-      --primary-light: #2d6a4f;
-      --accent: #d4a373;
-      --accent-dark: #b5835a;
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --text: #1f2933;
-      --text-muted: #52606d;
-      --border: #e4e7eb;
-      --radius: 12px;
-      --shadow: 0 10px 30px rgba(27, 67, 50, 0.08);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--primary);
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-text strong {
-      display: block;
-      font-size: 1.15rem;
-      line-height: 1.2;
-      color: var(--primary);
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.75rem;
-      align-items: center;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--primary-light);
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.7rem 1.4rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff !important;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
-
-    .btn-outline:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      color: var(--primary);
-      cursor: pointer;
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
-      color: #fff;
-      padding: 5.5rem 1.5rem;
-    }
-
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-      letter-spacing: 0.03em;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.18;
-      margin-bottom: 1.2rem;
-      font-weight: 700;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 2rem;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .hero .btn-accent {
-      background: var(--accent);
-      color: #1b4332;
-    }
-
-    .hero .btn-accent:hover {
-      background: #e2b88d;
-    }
-
-    .hero .btn-ghost {
-      background: transparent;
-      color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.6);
-    }
-
-    .hero .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius);
-      padding: 2rem;
-      backdrop-filter: blur(6px);
-    }
-
-    .hero-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 1rem;
-      color: var(--accent);
-    }
-
-    .hero-stats {
-      list-style: none;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .hero-stats li {
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .hero-stats li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .hero-stats strong {
-      display: block;
-      font-size: 1.05rem;
-      margin-bottom: 0.15rem;
-    }
-
-    .hero-stats span {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    /* Sections */
-    section {
-      padding: 5rem 1.5rem;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 3.5rem;
-    }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--primary-light);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.75rem, 3vw, 2.3rem);
-      color: var(--primary);
-      margin-bottom: 0.75rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .about-content h3 {
-      font-size: 1.5rem;
-      color: var(--primary);
-      margin-bottom: 1rem;
-    }
-
-    .about-content p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .values-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .value-item {
-      background: var(--surface);
-      padding: 1rem 1.15rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary-light);
-    }
-
-    .value-item strong {
-      display: block;
-      font-size: 0.95rem;
-      color: var(--primary);
-    }
-
-    .value-item span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .about-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.25rem;
-      box-shadow: var(--shadow);
-    }
-
-    .about-panel h4 {
-      color: var(--primary);
-      font-size: 1.2rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .about-panel p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .founder-box {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .founder-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #e9f2ee;
-      color: var(--primary);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    /* Services Grid */
-    .bg-white {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
-    }
-
-    .service-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: #e9f2ee;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .service-card h3 {
-      font-size: 1.18rem;
-      color: var(--primary);
-      margin-bottom: 0.65rem;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 1rem;
-    }
-
-    .service-card ul {
-      list-style: none;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
-    .service-card ul li {
-      padding-left: 1.2rem;
-      position: relative;
-      margin-bottom: 0.35rem;
-    }
-
-    .service-card ul li::before {
-      content: "•";
-      color: var(--accent-dark);
-      font-weight: bold;
-      position: absolute;
-      left: 0;
-    }
-
-    /* Training Banner */
-    .training-box {
-      background: linear-gradient(135deg, #1b4332, #234e3c);
-      color: #fff;
-      border-radius: 16px;
-      padding: 3rem;
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .training-box h3 {
-      font-size: 1.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .training-box p {
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 1.25rem;
-    }
-
-    .training-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .tag {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    .training-cta {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 1.75rem;
-      border-radius: var(--radius);
-    }
-
-    .training-cta strong {
-      display: block;
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .training-cta p {
-      font-size: 0.88rem;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Contact Section */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 2.5rem;
-    }
-
-    .contact-info {
-      background: var(--primary);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 2.5rem;
-    }
-
-    .contact-info h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .contact-info > p {
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
-    }
-
-    .info-row {
-      margin-bottom: 1.35rem;
-    }
-
-    .info-row strong {
-      display: block;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-
-    .info-row span {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .contact-form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      box-shadow: var(--shadow);
-    }
-
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: var(--text);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: var(--bg);
-      transition: border-color 0.2s;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary-light);
-      background: #fff;
-    }
-
-    .form-status {
-      margin-top: 1rem;
-      font-size: 0.92rem;
-      color: var(--primary-light);
-      font-weight: 600;
-      display: none;
-    }
-
-    /* Footer */
-    footer {
-      background: #132a20;
-      color: rgba(255, 255, 255, 0.78);
-      padding: 2.5rem 1.5rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-inner strong {
-      color: #fff;
-    }
-
-    /* Responsive */
-    @media (max-width: 920px) {
-      .hero-inner,
-      .about-grid,
-      .training-box,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 680px) {
-      nav ul {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #fff;
-        flex-direction: column;
-        padding: 1.25rem;
-        border-bottom: 1px solid var(--border);
-        gap: 1rem;
-      }
-
-      nav ul.open {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .services-grid,
-      .values-list {
-        grid-template-columns: 1fr;
-      }
-
-      .training-box {
-        padding: 2rem 1.5rem;
-      }
-    }
-  </style>
+  <title>Mind Matters | Learning Disability & Counselling Centre — Kavanur</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-  <!-- Header & Navigation -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-icon">MM</div>
         <div class="brand-text">
           <strong>Mind Matters</strong>
           <span>Learning Disability & Counselling Centre</span>
         </div>
       </a>
-
       <button class="menu-toggle" aria-label="Toggle Menu" id="menuToggle">☰</button>
-
       <nav>
         <ul id="navMenu">
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#training">Training Course</a></li>
-          <li><a href="#contact" class="btn btn-primary">Book a Session</a></li>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Training Course</a></li>
+          <li><a href="contact.html" class="btn btn-primary">Book a Session</a></li>
         </ul>
       </nav>
     </div>
   </header>
-
-  <!-- Hero Section -->
-  <section class="hero" id="home">
+<main>
+  <section class="hero">
     <div class="hero-inner">
       <div>
         <span class="hero-badge">Kavanur, Malappuram • Kerala</span>
         <h1>Compassionate Counselling & Structured Remedial Support</h1>
-        <p>
-          Empowering children, adolescents, and families with individualized learning disability therapy, academic remedial training, and professional counselling in a calm, supportive environment.
-        </p>
+        <p>Empowering children, adolescents, and families with individualized learning disability therapy, academic remedial training, and professional counselling in a calm, supportive environment.</p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-accent">Schedule an Appointment</a>
-          <a href="#services" class="btn btn-ghost">Explore Services</a>
+          <a href="contact.html" class="btn btn-accent">Schedule an Appointment</a>
+          <a href="services.html" class="btn btn-ghost">Explore Services</a>
         </div>
       </div>
-
       <div class="hero-card">
         <h3>Why Families Choose Mind Matters</h3>
         <ul class="hero-stats">
@@ -733,50 +60,156 @@
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about">
+  <section class="bg-white">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-content">
-          <span class="section-label">About Us</span>
-          <h3>Building Confidence Through Patient Guidance</h3>
-          <p>
-            Located on Trippanachi – Kavanour Road in Kavanur, Malappuram, <strong>Mind Matters Learning Disability and Counselling Centre</strong> is dedicated to supporting students facing learning difficulties alongside individuals and families navigating emotional or developmental challenges.
-          </p>
-          <p>
-            We believe every learner thrives when reading, writing, and numeracy are broken down into clear, engaging, and stress-free steps in both English and Malayalam.
-          </p>
+      <div class="section-header">
+        <span class="section-label">What We Offer</span>
+        <h2>Holistic Support for Mind & Learning</h2>
+        <p>Every program at Mind Matters is customized to meet individual academic, emotional, and developmental goals.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card card-muted">
+          <div class="icon-box">📖</div>
+          <h3>Remedial Training</h3>
+          <p>Structured one-on-one academic therapy for students from primary grades through undergraduate level.</p>
+          <a href="services.html" class="btn btn-outline">Learn More</a>
+        </div>
+        <div class="card card-muted">
+          <div class="icon-box">🧠</div>
+          <h3>Professional Counselling</h3>
+          <p>Confidential individual, child, adolescent, family, and premarital counselling sessions.</p>
+          <a href="services.html" class="btn btn-outline">Learn More</a>
+        </div>
+        <div class="card card-muted">
+          <div class="icon-box">🎓</div>
+          <h3>Academic Tuition</h3>
+          <p>Focused subject tuition for Classes 8–12 designed to build concept clarity and exam confidence.</p>
+          <a href="services.html" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="values-list">
-            <div class="value-item">
-              <strong>Confidential Care</strong>
-              <span>Safe, non-judgmental counselling space.</span>
-            </div>
-            <div class="value-item">
-              <strong>Structured Methods</strong>
-              <span>Phonics, reading & worksheet-based therapy.</span>
-            </div>
-            <div class="value-item">
-              <strong>Bilingual Support</strong>
-              <span>Sessions available in English & Malayalam.</span>
-            </div>
-            <div class="value-item">
-              <strong>Family Partnership</strong>
-              <span>Coordinated guidance with parents & schools.</span>
-            </div>
+  <section>
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <span class="section-label" style="color: var(--accent);">Career Program</span>
+          <h3>Remedial Teachers Training Course</h3>
+          <p>A practical certification course designed for <strong>+2 graduates</strong> who want to support children with learning difficulties and build a meaningful career in remedial education.</p>
+          <div class="tags">
+            <span class="tag">Open to +2 Graduates</span>
+            <span class="tag">Custom Syllabus</span>
+            <span class="tag">Offline (Kavanur)</span>
+            <span class="tag">Weekend Online</span>
           </div>
         </div>
+        <div class="cta-side">
+          <strong>Admissions Open</strong>
+          <p>Explore the full syllabus and upcoming batch schedules.</p>
+          <a href="training.html" class="btn btn-accent">View Course Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Mind Matters</h4>
+        <p>Learning Disability & Counselling Centre located on Trippanachi – Kavanour Road in Kavanur, Malappuram district, Kerala. Supporting students, families, and aspiring educators with compassionate, structured guidance.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Remedial Teachers Training</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram, Kerala 673639</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Mind Matters Learning Disability & Counselling Centre.</div>
+      <div>Kavanur, Malappuram • Kerala</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+```[cite: 11]
 
-        <div class="about-panel">
-          <h4>Our Mission & Vision</h4>
-          <p>
-            To bridge learning gaps early, nurture emotional well-being, and equip every student with the confidence, foundational skills, and strategies they need to succeed both academically and in daily life.
+---
+
+### 2. `about.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Mind Matters Kavanur</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">MM</div>
+        <div class="brand-text">
+          <strong>Mind Matters</strong>
+          <span>Learning Disability & Counselling Centre</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu" id="menuToggle">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Training Course</a></li>
+          <li><a href="contact.html" class="btn btn-primary">Book a Session</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <h1>About Mind Matters</h1>
+      <p>Dedicated to bridging learning gaps early and nurturing emotional well-being for students and families across Malappuram.</p>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Our Story</span>
+          <h2 style="color: var(--primary); margin-bottom: 1rem;">Building Confidence Through Patient Guidance</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            Located on Trippanachi – Kavanour Road in Kavanur, Malappuram, <strong>Mind Matters Learning Disability and Counselling Centre</strong> provides a welcoming, low-stress space for learners who need individualized academic support and individuals or families seeking professional counselling.
+          </p>
+          <p style="color: var(--text-muted);">
+            We believe every learner thrives when reading, writing, and numeracy are broken down into clear, engaging, visual steps in both <strong>English and Malayalam</strong>.
+          </p>
+        </div>
+        <div class="panel">
+          <h3 style="color: var(--primary); margin-bottom: 0.75rem;">Mission & Vision</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            To equip every student with the foundational skills, self-belief, and strategies needed to thrive academically and in daily life—while offering compassionate, confidential counselling for families and individuals.
           </p>
           <div class="founder-box">
             <div class="founder-avatar">A</div>
             <div>
-              <strong style="display:block; color: var(--primary);">Ameera</strong>
-              <span style="font-size:0.88rem; color: var(--text-muted);">Founder, Counsellor & Remedial Educator</span>
+              <strong style="display:block; color: var(--primary); font-size: 1.05rem;">Ameera</strong>
+              <span style="font-size: 0.9rem; color: var(--text-muted);">Founder, Counsellor & Remedial Educator</span>
             </div>
           </div>
         </div>
@@ -784,90 +217,372 @@
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section id="services" class="bg-white">
+  <section>
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Our Services</span>
-        <h2>Comprehensive Support for Mind & Learning</h2>
-        <p>From targeted academic remediation to holistic counselling, every program is customized to meet individual goals.</p>
+        <span class="section-label">Core Values</span>
+        <h2>How We Support Every Learner</h2>
       </div>
+      <div class="grid-4">
+        <div class="value-item">
+          <strong>Confidential Care</strong>
+          <span>Safe, respectful, and non-judgmental counselling space.</span>
+        </div>
+        <div class="value-item">
+          <strong>Structured Methods</strong>
+          <span>Phonics, reading passages, dictation, and visual worksheets.</span>
+        </div>
+        <div class="value-item">
+          <strong>Bilingual Support</strong>
+          <span>Tailored instruction in both English and Malayalam.</span>
+        </div>
+        <div class="value-item">
+          <strong>Family Partnership</strong>
+          <span>Coordinated guidance with parents and schools.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Mind Matters</h4>
+        <p>Learning Disability & Counselling Centre located on Trippanachi – Kavanour Road in Kavanur, Malappuram district, Kerala. Supporting students, families, and aspiring educators with compassionate, structured guidance.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Remedial Teachers Training</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram, Kerala 673639</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Mind Matters Learning Disability & Counselling Centre.</div>
+      <div>Kavanur, Malappuram • Kerala</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+```[cite: 10]
 
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">📖</div>
+---
+
+### 3. `services.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Mind Matters Kavanur</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">MM</div>
+        <div class="brand-text">
+          <strong>Mind Matters</strong>
+          <span>Learning Disability & Counselling Centre</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu" id="menuToggle">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" class="active">Services</a></li>
+          <li><a href="training.html">Training Course</a></li>
+          <li><a href="contact.html" class="btn btn-primary">Book a Session</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <h1>Our Services</h1>
+      <p>Individualized remedial education, confidential counselling, and school tuition designed around each learner’s pace.</p>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container">
+      <div class="grid-3">
+        <div class="card card-muted">
+          <div class="icon-box">📖</div>
           <h3>Remedial Training</h3>
-          <p>Structured one-on-one academic therapy for students from primary grades through undergraduate level.</p>
-          <ul>
+          <p>One-on-one academic therapy for students from primary grades through undergraduate level experiencing reading, writing, or numeracy difficulties.</p>
+          <ul class="check-list">
             <li>Phonics & sound identification</li>
-            <li>Graded English & Malayalam reading</li>
+            <li>Graded English & Malayalam reading passages</li>
             <li>Dictation, spelling & comprehension</li>
+            <li>Fill-in-the-blank & word-matching activities</li>
             <li>Custom visual worksheets</li>
           </ul>
         </div>
-
-        <div class="service-card">
-          <div class="service-icon">🧠</div>
+        <div class="card card-muted">
+          <div class="icon-box">🧠</div>
           <h3>Professional Counselling</h3>
-          <p>Supportive, confidential counselling sessions addressing personal, academic, and family concerns.</p>
-          <ul>
+          <p>Supportive, confidential counselling sessions addressing emotional well-being, behavioral concerns, relationships, and family harmony.</p>
+          <ul class="check-list">
             <li>Child & adolescent counselling</li>
-            <li>Individual emotional support</li>
+            <li>Individual counselling</li>
             <li>Family & parenting guidance</li>
             <li>Premarital counselling</li>
+            <li>Academic stress & confidence support</li>
           </ul>
         </div>
-
-        <div class="service-card">
-          <div class="service-icon">🎓</div>
+        <div class="card card-muted">
+          <div class="icon-box">🎓</div>
           <h3>Academic Tuition</h3>
-          <p>Focused subject tuition designed to strengthen fundamentals and boost classroom confidence.</p>
-          <ul>
+          <p>Focused subject tuition designed to strengthen classroom fundamentals and build steady exam readiness in a calm environment.</p>
+          <ul class="check-list">
             <li>Classes 8 through 12</li>
-            <li>Concept clarity & exam readiness</li>
-            <li>Individualized study strategies</li>
-            <li>Supportive, low-stress environment</li>
+            <li>Concept clarity across core subjects</li>
+            <li>Personalized study strategies</li>
+            <li>Regular progress check-ins</li>
+            <li>Offline & online options</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Teacher Training Course Section -->
-  <section id="training">
-    <div class="container">
-      <div class="training-box">
-        <div>
-          <span class="section-label" style="color: var(--accent);">Career Program</span>
-          <h3>Remedial Teachers Training Course</h3>
-          <p>
-            A practically structured certification course designed specifically for <strong>+2 graduates</strong> who aspire to support children with learning difficulties and build a meaningful career in remedial education.
-          </p>
-          <div class="training-tags">
-            <span class="tag">Open to +2 Graduates</span>
-            <span class="tag">Custom Syllabus</span>
-            <span class="tag">Offline Classes (Kavanur)</span>
-            <span class="tag">Weekend Online Batches</span>
-          </div>
-        </div>
-        <div class="training-cta">
-          <strong>Admissions Open</strong>
-          <p>Inquire now for the upcoming batch schedule and syllabus details.</p>
-          <a href="#contact" class="btn btn-primary" style="background: var(--accent); color: #1b4332 !important;">Enquire About Course</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="bg-white">
+  <section>
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Get in Touch</span>
-        <h2>Visit or Contact Mind Matters</h2>
-        <p>Reach out to book a counselling session, remedial assessment, or inquire about our teacher training program.</p>
+        <span class="section-label">How It Works</span>
+        <h2>Our 4-Step Support Process</h2>
       </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Initial Consultation</h3>
+          <p>Meet with our counsellor to discuss academic or emotional goals in confidence.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Individual Plan</h3>
+          <p>We design a tailored roadmap with structured exercises matched to the learner’s pace.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Guided Sessions</h3>
+          <p>Attend calm one-on-one sessions in person at Kavanur or online.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Ongoing Feedback</h3>
+          <p>Regular updates and home-practice tips shared with parents and families.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Mind Matters</h4>
+        <p>Learning Disability & Counselling Centre located on Trippanachi – Kavanour Road in Kavanur, Malappuram district, Kerala. Supporting students, families, and aspiring educators with compassionate, structured guidance.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Remedial Teachers Training</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram, Kerala 673639</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Mind Matters Learning Disability & Counselling Centre.</div>
+      <div>Kavanur, Malappuram • Kerala</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+```[cite: 9]
 
+---
+
+### 4. `training.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remedial Teachers Training Course | Mind Matters Kavanur</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">MM</div>
+        <div class="brand-text">
+          <strong>Mind Matters</strong>
+          <span>Learning Disability & Counselling Centre</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu" id="menuToggle">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html" class="active">Training Course</a></li>
+          <li><a href="contact.html" class="btn btn-primary">Book a Session</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <h1>Remedial Teachers Training Course</h1>
+      <p>Equip yourself with practical skills to support learners with learning difficulties and build a rewarding career in education.</p>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Course Overview</span>
+          <h2 style="color: var(--primary); margin-bottom: 1rem;">Designed for +2 Graduates</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            Developed with a custom, hands-on syllabus at Mind Matters, this training program prepares aspiring educators to identify learning challenges and deliver structured, compassionate remedial sessions.
+          </p>
+          <ul class="check-list" style="margin-bottom: 1.5rem;">
+            <li>Understanding learning difficulties & learner needs</li>
+            <li>Phonics, sound identification & reading fluency methods</li>
+            <li>Designing visual worksheets in English & Malayalam</li>
+            <li>Dictation, comprehension & numeracy strategies</li>
+            <li>Practical classroom & one-on-one session planning</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Enquire for Next Batch</a>
+        </div>
+        <div class="panel">
+          <h3 style="color: var(--primary); margin-bottom: 1rem;">Batch & Format Details</h3>
+          <div class="value-item" style="margin-bottom: 1rem;">
+            <strong>Eligibility</strong>
+            <span>Open to +2 graduates and aspiring educators.</span>
+          </div>
+          <div class="value-item" style="margin-bottom: 1rem;">
+            <strong>Offline Classes</strong>
+            <span>In-person sessions at Mind Matters, Kavanur, Malappuram.</span>
+          </div>
+          <div class="value-item" style="margin-bottom: 1rem;">
+            <strong>Weekend Online Option</strong>
+            <span>Flexible weekend online classes for learners across Kerala.</span>
+          </div>
+          <div class="value-item">
+            <strong>Curriculum</strong>
+            <span>Custom, practical syllabus focused on real-world remedial teaching.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Mind Matters</h4>
+        <p>Learning Disability & Counselling Centre located on Trippanachi – Kavanour Road in Kavanur, Malappuram district, Kerala. Supporting students, families, and aspiring educators with compassionate, structured guidance.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Remedial Teachers Training</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram, Kerala 673639</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Mind Matters Learning Disability & Counselling Centre.</div>
+      <div>Kavanur, Malappuram • Kerala</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+```[cite: 8]
+
+---
+
+### 5. `contact.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Appointments | Mind Matters Kavanur</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">MM</div>
+        <div class="brand-text">
+          <strong>Mind Matters</strong>
+          <span>Learning Disability & Counselling Centre</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu" id="menuToggle">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Training Course</a></li>
+          <li><a href="contact.html" class="btn btn-primary">Book a Session</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <h1>Contact & Appointments</h1>
+      <p>Reach out to book a counselling session, remedial assessment, or inquire about our teacher training program.</p>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container">
       <div class="contact-grid">
         <div class="contact-info">
           <h3>Centre Information</h3>
@@ -927,36 +642,803 @@
       </div>
     </div>
   </section>
-
-  <!-- Footer -->
+</main>
   <footer>
-    <div class="footer-inner">
+    <div class="footer-grid">
       <div>
-        <strong>Mind Matters</strong> Learning Disability & Counselling Centre — Kavanur, Malappuram, Kerala.
+        <h4>Mind Matters</h4>
+        <p>Learning Disability & Counselling Centre located on Trippanachi – Kavanour Road in Kavanur, Malappuram district, Kerala. Supporting students, families, and aspiring educators with compassionate, structured guidance.</p>
       </div>
       <div>
-        © 2026 Mind Matters. All rights reserved.
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="training.html">Remedial Teachers Training</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram, Kerala 673639</p>
       </div>
     </div>
+    <div class="footer-bottom">
+      <div>© 2026 Mind Matters Learning Disability & Counselling Centre.</div>
+      <div>Kavanur, Malappuram • Kerala</div>
+    </div>
   </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+```[cite: 7]
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
+---
 
+### 6. `styles.css`
+
+```css
+/* Mind Matters — Shared Stylesheet */
+:root {
+  --primary: #1b4332;
+  --primary-light: #2d6a4f;
+  --primary-soft: #e9f2ee;
+  --accent: #d4a373;
+  --accent-dark: #b5835a;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --text-muted: #52606d;
+  --border: #e4e7eb;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(27, 67, 50, 0.08);
+  --shadow-lg: 0 18px 40px rgba(27, 67, 50, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+}
+
+/* Header & Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.95rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 1.18rem;
+  line-height: 1.15;
+  color: var(--primary);
+}
+
+.brand-text span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: color 0.2s ease;
+  padding: 0.25rem 0;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+nav a.active:not(.btn) {
+  border-bottom: 2px solid var(--accent-dark);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.72rem 1.45rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff !important;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #1b4332 !important;
+}
+
+.btn-accent:hover {
+  background: #e2b88d;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff !important;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.55rem;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* Hero & Page Banners */
+.hero {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  color: #fff;
+  padding: 5.25rem 1.5rem;
+}
+
+.page-banner {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  color: #fff;
+  padding: 3.75rem 1.5rem;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.page-banner p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05rem;
+}
+
+.hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.03em;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  line-height: 1.16;
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+  max-width: 570px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  padding: 2rem;
+  backdrop-filter: blur(6px);
+}
+
+.hero-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.hero-stats {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-stats li {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-stats li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 1.04rem;
+  margin-bottom: 0.15rem;
+}
+
+.hero-stats span {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* Sections & Containers */
+section {
+  padding: 4.5rem 1.5rem;
+}
+
+.bg-white {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary-light);
+  margin-bottom: 0.5rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  color: var(--primary);
+  margin-bottom: 0.65rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Grids & Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.card-muted {
+  background: var(--bg);
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.card h3 {
+  font-size: 1.18rem;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 0.9rem;
+}
+
+.check-list {
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.check-list li {
+  padding-left: 1.35rem;
+  position: relative;
+  margin-bottom: 0.45rem;
+}
+
+.check-list li::before {
+  content: "✓";
+  color: var(--primary-light);
+  font-weight: 700;
+  position: absolute;
+  left: 0;
+}
+
+/* Values / Highlights */
+.value-item {
+  background: var(--surface);
+  padding: 1.2rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary-light);
+}
+
+.value-item strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 0.2rem;
+}
+
+.value-item span {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+/* Founder Panel */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.25rem;
+  box-shadow: var(--shadow);
+}
+
+.founder-box {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.founder-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+/* CTA Banner */
+.cta-banner {
+  background: linear-gradient(135deg, #1b4332, #234e3c);
+  color: #fff;
+  border-radius: 16px;
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.cta-banner h3 {
+  font-size: 1.7rem;
+  margin-bottom: 0.65rem;
+}
+
+.cta-banner p {
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 1.1rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.cta-side {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1.75rem;
+  border-radius: var(--radius);
+}
+
+.cta-side strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+/* Process Steps */
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  font-size: 0.95rem;
+}
+
+/* Contact Page */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2.5rem;
+}
+
+.contact-info {
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+}
+
+.contact-info h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.contact-info > p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.info-row {
+  margin-bottom: 1.25rem;
+}
+
+.info-row strong {
+  display: block;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.info-row span {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  background: #fff;
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--primary-light);
+  font-weight: 600;
+  display: none;
+}
+
+/* Footer */
+footer {
+  background: #132a20;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 3rem 1.5rem 2rem;
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  max-width: 1180px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+}
+
+footer h4 {
+  color: #fff;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer ul li {
+  margin-bottom: 0.45rem;
+}
+
+footer a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-inner,
+  .grid-2,
+  .cta-banner,
+  .contact-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+
+  nav ul.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 2rem 1.5rem;
+  }
+}
+```[cite: 13]
+
+---
+
+### 7. `script.js`
+
+```javascript
+// Mind Matters — Interactive Navigation & Form Handling
+document.addEventListener('DOMContentLoaded', () => {
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
       navMenu.classList.toggle('open');
     });
 
-    document.querySelectorAll('#navMenu a').forEach(link => {
+    navMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => navMenu.classList.remove('open'));
     });
+  }
 
-    document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+  const inquiryForm = document.getElementById('inquiryForm');
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('formStatus').style.display = 'block';
-      this.reset();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.style.display = 'block';
+      }
+      inquiryForm.reset();
     });
-  </script>
-</body>
-</html>
+  }
+});
+```[cite: 12]
