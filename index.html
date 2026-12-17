@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+const HTML_PAGE = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -28,9 +28,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
@@ -42,16 +40,9 @@
       flex-direction: column;
     }
 
-    main {
-      flex: 1;
-    }
+    main { flex: 1; }
+    a { color: inherit; text-decoration: none; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Header & Navigation */
     header {
       position: sticky;
       top: 0;
@@ -94,24 +85,10 @@
       flex-shrink: 0;
     }
 
-    .brand-text strong {
-      display: block;
-      font-size: 1.15rem;
-      line-height: 1.15;
-    }
+    .brand-text strong { display: block; font-size: 1.15rem; line-height: 1.15; }
+    .brand-text span { display: block; font-size: 0.74rem; color: var(--text-muted); }
 
-    .brand-text span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-    }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 1.4rem; }
 
     nav a.nav-link {
       color: var(--text);
@@ -123,15 +100,8 @@
       transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    nav a.nav-link:hover,
-    nav a.nav-link.active {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    nav a.nav-link.active {
-      border-bottom-color: var(--accent-dark);
-    }
+    nav a.nav-link:hover, nav a.nav-link.active { color: var(--primary); font-weight: 600; }
+    nav a.nav-link.active { border-bottom-color: var(--accent-dark); }
 
     .btn {
       display: inline-flex;
@@ -147,690 +117,134 @@
       transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff !important;
-    }
+    .btn-primary { background: var(--primary); color: #fff !important; }
+    .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .btn-accent { background: var(--accent); color: var(--primary) !important; }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #fff !important; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.55); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
 
-    .btn-primary:hover {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.55rem; color: var(--primary); cursor: pointer; }
 
-    .btn-accent {
-      background: var(--accent);
-      color: var(--primary) !important;
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
-
-    .btn-outline:hover {
-      background: var(--primary);
-      color: #fff !important;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 1.55rem;
-      color: var(--primary);
-      cursor: pointer;
-    }
-
-    /* Page Switching */
-    .page-view {
-      display: none;
-    }
-
-    .page-view.active {
-      display: block;
-      animation: pageFade 0.24s ease;
-    }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: pageFade 0.24s ease; }
 
     @keyframes pageFade {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero & Page Banners */
-    .hero {
-      background: linear-gradient(135deg, #143628 0%, #245842 100%);
-      color: #fff;
-      padding: 5.25rem 1.5rem;
-    }
-
-    .page-banner {
-      background: linear-gradient(135deg, #143628 0%, #245842 100%);
-      color: #fff;
-      padding: 3.75rem 1.5rem;
-      text-align: center;
-    }
-
-    .page-banner h1 {
-      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
-      margin-bottom: 0.65rem;
-      font-weight: 700;
-    }
-
-    .page-banner p {
-      max-width: 690px;
-      margin: 0 auto;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1.04rem;
-    }
-
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.05rem);
-      line-height: 1.15;
-      margin-bottom: 1.15rem;
-      font-weight: 700;
-    }
-
-    .hero p {
-      font-size: 1.06rem;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 2rem;
-      max-width: 575px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.95rem;
-    }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius);
-      padding: 2rem;
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-card h3 {
-      color: var(--accent);
-      font-size: 1.12rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero-stats {
-      list-style: none;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .hero-stats li {
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .hero-stats li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .hero-stats strong {
-      display: block;
-      font-size: 1.02rem;
-      margin-bottom: 0.15rem;
-    }
-
-    .hero-stats span {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.84);
-    }
-
-    /* Sections */
-    section {
-      padding: 4.5rem 1.5rem;
-    }
-
-    .bg-white {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 690px;
-      margin: 0 auto 3rem;
-    }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--primary-light);
-      margin-bottom: 0.45rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.7rem, 3vw, 2.25rem);
-      color: var(--primary);
-      margin-bottom: 0.65rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-    }
-
-    /* Layouts */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-muted {
-      background: var(--bg);
-    }
-
-    .icon-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .card h3 {
-      font-size: 1.18rem;
-      color: var(--primary);
-      margin-bottom: 0.6rem;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 1rem;
-    }
-
-    .card-footer-action {
-      margin-top: auto;
-      padding-top: 0.5rem;
-    }
-
-    .check-list {
-      list-style: none;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .check-list li {
-      padding-left: 1.35rem;
-      position: relative;
-      margin-bottom: 0.45rem;
-    }
-
-    .check-list li::before {
-      content: "✓";
-      color: var(--primary-light);
-      font-weight: 700;
-      position: absolute;
-      left: 0;
-    }
-
-    .value-item {
-      background: var(--surface);
-      padding: 1.25rem;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary-light);
-    }
-
-    .value-item strong {
-      display: block;
-      color: var(--primary);
-      margin-bottom: 0.2rem;
-    }
-
-    .value-item span {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.25rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .founder-box {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .founder-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    /* Filter Tabs */
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .filter-btn {
-      padding: 0.52rem 1.15rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Banner CTA */
-    .cta-banner {
-      background: linear-gradient(135deg, #143628, #22533e);
-      color: #fff;
-      border-radius: 16px;
-      padding: 3rem;
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .cta-banner h3 {
-      font-size: 1.7rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .cta-banner p {
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 1.1rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-
-    .tag {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-    }
-
-    .cta-side {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 1.75rem;
-      border-radius: var(--radius);
-    }
-
-    .cta-side strong {
-      display: block;
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-    }
-
-    .cta-side p {
-      font-size: 0.9rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .step-num {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 0.85rem;
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 1.1rem 1.35rem;
-      text-align: left;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--primary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 1.35rem 1.15rem;
-      color: var(--text-muted);
-      font-size: 0.93rem;
-    }
-
-    .faq-item.open .faq-a {
-      display: block;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 2.5rem;
-    }
-
-    .contact-info {
-      background: var(--primary);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 2.5rem;
-    }
-
-    .contact-info h3 {
-      font-size: 1.45rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .contact-info > p {
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 1.75rem;
-    }
-
-    .info-row {
-      margin-bottom: 1.25rem;
-    }
-
-    .info-row strong {
-      display: block;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-
-    .info-row span {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .contact-form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary-light);
-      background: #fff;
-    }
-
-    .form-status {
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    /* Footer */
-    footer {
-      background: #10251c;
-      color: rgba(255, 255, 255, 0.8);
-      padding: 3rem 1.5rem 2rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-grid {
-      max-width: 1180px;
-      margin: 0 auto 2rem;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 2rem;
-    }
-
-    footer h4 {
-      color: #fff;
-      margin-bottom: 0.75rem;
-      font-size: 1rem;
-    }
-
-    footer ul {
-      list-style: none;
-    }
-
-    footer ul li {
-      margin-bottom: 0.45rem;
-    }
-
-    footer a {
-      color: rgba(255, 255, 255, 0.78);
-      cursor: pointer;
-    }
-
-    footer a:hover {
-      color: var(--accent);
-    }
-
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.85rem;
-    }
+    .hero { background: linear-gradient(135deg, #143628 0%, #245842 100%); color: #fff; padding: 5.25rem 1.5rem; }
+    .page-banner { background: linear-gradient(135deg, #143628 0%, #245842 100%); color: #fff; padding: 3.75rem 1.5rem; text-align: center; }
+    .page-banner h1 { font-size: clamp(1.9rem, 3.8vw, 2.75rem); margin-bottom: 0.65rem; font-weight: 700; }
+    .page-banner p { max-width: 690px; margin: 0 auto; color: rgba(255, 255, 255, 0.9); font-size: 1.04rem; }
+
+    .hero-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+    .hero-badge { display: inline-block; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); padding: 0.35rem 0.95rem; border-radius: 999px; font-size: 0.82rem; font-weight: 500; margin-bottom: 1.25rem; }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.05rem); line-height: 1.15; margin-bottom: 1.15rem; font-weight: 700; }
+    .hero p { font-size: 1.06rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 2rem; max-width: 575px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.95rem; }
+
+    .hero-card { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius); padding: 2rem; backdrop-filter: blur(8px); }
+    .hero-card h3 { color: var(--accent); font-size: 1.12rem; margin-bottom: 1rem; }
+    .hero-stats { list-style: none; display: grid; gap: 1rem; }
+    .hero-stats li { padding-bottom: 0.85rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+    .hero-stats li:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-stats strong { display: block; font-size: 1.02rem; margin-bottom: 0.15rem; }
+    .hero-stats span { font-size: 0.88rem; color: rgba(255, 255, 255, 0.84); }
+
+    section { padding: 4.5rem 1.5rem; }
+    .bg-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .section-header { text-align: center; max-width: 690px; margin: 0 auto 3rem; }
+    .section-label { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary-light); margin-bottom: 0.45rem; }
+    .section-header h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: var(--primary); margin-bottom: 0.65rem; }
+    .section-header p { color: var(--text-muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .card-muted { background: var(--bg); }
+
+    .icon-box { width: 50px; height: 50px; border-radius: 11px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.15rem; }
+    .card h3 { font-size: 1.18rem; color: var(--primary); margin-bottom: 0.6rem; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1rem; }
+    .card-footer-action { margin-top: auto; padding-top: 0.5rem; }
+
+    .check-list { list-style: none; font-size: 0.9rem; margin-bottom: 1rem; }
+    .check-list li { padding-left: 1.35rem; position: relative; margin-bottom: 0.45rem; }
+    .check-list li::before { content: "✓"; color: var(--primary-light); font-weight: 700; position: absolute; left: 0; }
+
+    .value-item { background: var(--surface); padding: 1.25rem; border-radius: 11px; border: 1px solid var(--border); border-left: 4px solid var(--primary-light); }
+    .value-item strong { display: block; color: var(--primary); margin-bottom: 0.2rem; }
+    .value-item span { font-size: 0.87rem; color: var(--text-muted); }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.25rem; box-shadow: var(--shadow-md); }
+    .founder-box { padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+    .founder-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+
+    .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.25rem; }
+    .filter-btn { padding: 0.52rem 1.15rem; border-radius: 999px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s ease; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .cta-banner { background: linear-gradient(135deg, #143628, #22533e); color: #fff; border-radius: 16px; padding: 3rem; display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2.5rem; align-items: center; }
+    .cta-banner h3 { font-size: 1.7rem; margin-bottom: 0.65rem; }
+    .cta-banner p { color: rgba(255, 255, 255, 0.88); margin-bottom: 1.1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .tag { background: rgba(255, 255, 255, 0.14); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; }
+    .cta-side { text-align: center; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); padding: 1.75rem; border-radius: var(--radius); }
+    .cta-side strong { display: block; font-size: 1.15rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .cta-side p { font-size: 0.9rem; margin-bottom: 1.1rem; }
+
+    .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 0.85rem; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+    .faq-q { width: 100%; background: none; border: none; padding: 1.1rem 1.35rem; text-align: left; font-family: inherit; font-size: 0.98rem; font-weight: 600; color: var(--primary); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .faq-a { display: none; padding: 0 1.35rem 1.15rem; color: var(--text-muted); font-size: 0.93rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    .contact-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 2.5rem; }
+    .contact-info { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 2.5rem; }
+    .contact-info h3 { font-size: 1.45rem; margin-bottom: 0.7rem; }
+    .contact-info > p { color: rgba(255, 255, 255, 0.85); margin-bottom: 1.75rem; }
+    .info-row { margin-bottom: 1.25rem; }
+    .info-row strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.25rem; }
+    .info-row span { font-size: 0.95rem; color: rgba(255, 255, 255, 0.92); }
+
+    .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem; box-shadow: var(--shadow-md); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem; background: var(--bg); color: var(--text); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-light); background: #fff; }
+    .form-status { margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; background: var(--primary-soft); color: var(--primary); font-size: 0.92rem; font-weight: 600; display: none; }
+
+    footer { background: #10251c; color: rgba(255, 255, 255, 0.8); padding: 3rem 1.5rem 2rem; font-size: 0.9rem; }
+    .footer-grid { max-width: 1180px; margin: 0 auto 2rem; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+    footer h4 { color: #fff; margin-bottom: 0.75rem; font-size: 1rem; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.45rem; }
+    footer a { color: rgba(255, 255, 255, 0.78); cursor: pointer; }
+    footer a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1180px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; }
 
     @media (max-width: 960px) {
-      .hero-inner,
-      .grid-2,
-      .cta-banner,
-      .contact-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .grid-3,
-      .grid-4 {
-        grid-template-columns: 1fr 1fr;
-      }
+      .hero-inner, .grid-2, .cta-banner, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 680px) {
-      nav ul {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #fff;
-        flex-direction: column;
-        padding: 1.25rem;
-        border-bottom: 1px solid var(--border);
-        gap: 1rem;
-        box-shadow: var(--shadow-md);
-      }
-
-      nav ul.open {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .grid-3,
-      .grid-4 {
-        grid-template-columns: 1fr;
-      }
-
-      .cta-banner {
-        padding: 2rem 1.5rem;
-      }
+      nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: 1.25rem; border-bottom: 1px solid var(--border); gap: 1rem; box-shadow: var(--shadow-md); }
+      nav ul.open { display: flex; }
+      .menu-toggle { display: block; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .cta-banner { padding: 2rem 1.5rem; }
     }
   </style>
 </head>
@@ -861,16 +275,13 @@
   </header>
 
   <main>
-    <!-- HOME -->
     <div id="page-home" class="page-view active">
       <section class="hero">
         <div class="hero-inner">
           <div>
             <span class="hero-badge">Kavanur, Malappuram • Kerala</span>
             <h1>Compassionate Counselling & Structured Remedial Support</h1>
-            <p>
-              Empowering children, adolescents, and families with individualized learning disability therapy, academic remedial training, and professional counselling in a calm, supportive setting.
-            </p>
+            <p>Empowering children, adolescents, and families with individualized learning disability therapy, academic remedial training, and professional counselling in a calm, supportive setting.</p>
             <div class="hero-actions">
               <a class="btn btn-accent" onclick="navigateTo('contact')">Schedule an Appointment</a>
               <a class="btn btn-ghost" onclick="navigateTo('services')">Explore Services</a>
@@ -942,9 +353,7 @@
             <div>
               <span class="section-label" style="color: var(--accent);">Teacher Certification</span>
               <h3>Remedial Teachers Training Course</h3>
-              <p>
-                A practical training course designed for <strong>+2 graduates</strong> aspiring to guide learners with learning difficulties and build a meaningful career in remedial education.
-              </p>
+              <p>A practical training course designed for <strong>+2 graduates</strong> aspiring to guide learners with learning difficulties and build a meaningful career in remedial education.</p>
               <div class="tags">
                 <span class="tag">For +2 Graduates</span>
                 <span class="tag">Custom Syllabus</span>
@@ -962,7 +371,6 @@
       </section>
     </div>
 
-    <!-- ABOUT -->
     <div id="page-about" class="page-view">
       <section class="page-banner">
         <div class="container">
@@ -977,19 +385,13 @@
             <div>
               <span class="section-label">Our Approach</span>
               <h2 style="color: var(--primary); margin-bottom: 1rem;">Patient, Step-by-Step Growth</h2>
-              <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                Located along Trippanachi – Kavanour Road in Kavanur, Malappuram, <strong>Mind Matters Learning Disability and Counselling Centre</strong> offers a calm, supportive environment for learners facing reading, writing, spelling, or numeracy challenges, alongside counselling for individuals and families.
-              </p>
-              <p style="color: var(--text-muted);">
-                Sessions break complex concepts into short, visual, low-stress steps in both <strong>English and Malayalam</strong> so learners progress at a comfortable pace.
-              </p>
+              <p style="color: var(--text-muted); margin-bottom: 1rem;">Located along Trippanachi – Kavanour Road in Kavanur, Malappuram, <strong>Mind Matters Learning Disability and Counselling Centre</strong> offers a calm, supportive environment for learners facing reading, writing, spelling, or numeracy challenges, alongside counselling for individuals and families.</p>
+              <p style="color: var(--text-muted);">Sessions break complex concepts into short, visual, low-stress steps in both <strong>English and Malayalam</strong> so learners progress at a comfortable pace.</p>
             </div>
 
             <div class="panel">
               <h3 style="color: var(--primary); margin-bottom: 0.75rem;">Mission & Vision</h3>
-              <p style="color: var(--text-muted);">
-                To help every learner build strong foundational skills and lasting self-confidence while providing respectful, confidential counselling support for children, youth, and families.
-              </p>
+              <p style="color: var(--text-muted);">To help every learner build strong foundational skills and lasting self-confidence while providing respectful, confidential counselling support for children, youth, and families.</p>
               <div class="founder-box">
                 <div class="founder-avatar">A</div>
                 <div>
@@ -1009,28 +411,15 @@
             <h2>Core Pillars of Our Centre</h2>
           </div>
           <div class="grid-4">
-            <div class="value-item">
-              <strong>Confidential Care</strong>
-              <span>Safe, non-judgmental counselling space.</span>
-            </div>
-            <div class="value-item">
-              <strong>Structured Practice</strong>
-              <span>Phonics, reading passages, dictation & worksheets.</span>
-            </div>
-            <div class="value-item">
-              <strong>Bilingual Guidance</strong>
-              <span>Support available in English & Malayalam.</span>
-            </div>
-            <div class="value-item">
-              <strong>Parent Collaboration</strong>
-              <span>Clear communication with families & schools.</span>
-            </div>
+            <div class="value-item"><strong>Confidential Care</strong><span>Safe, non-judgmental counselling space.</span></div>
+            <div class="value-item"><strong>Structured Practice</strong><span>Phonics, reading passages, dictation & worksheets.</span></div>
+            <div class="value-item"><strong>Bilingual Guidance</strong><span>Support available in English & Malayalam.</span></div>
+            <div class="value-item"><strong>Parent Collaboration</strong><span>Clear communication with families & schools.</span></div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- SERVICES -->
     <div id="page-services" class="page-view">
       <section class="page-banner">
         <div class="container">
@@ -1107,26 +496,10 @@
             <h2>How Sessions Work</h2>
           </div>
           <div class="grid-4">
-            <div class="card">
-              <div class="step-num">1</div>
-              <h3>Initial Consultation</h3>
-              <p>Discuss concerns, learning history, and goals in a confidential meeting.</p>
-            </div>
-            <div class="card">
-              <div class="step-num">2</div>
-              <h3>Tailored Plan</h3>
-              <p>Set clear, achievable steps matched to the learner’s pace and level.</p>
-            </div>
-            <div class="card">
-              <div class="step-num">3</div>
-              <h3>Regular Sessions</h3>
-              <p>Engage in calm one-on-one sessions at Kavanur or online.</p>
-            </div>
-            <div class="card">
-              <div class="step-num">4</div>
-              <h3>Progress Review</h3>
-              <p>Share practical updates and home-practice tips with parents.</p>
-            </div>
+            <div class="card"><div class="step-num">1</div><h3>Initial Consultation</h3><p>Discuss concerns, learning history, and goals in a confidential meeting.</p></div>
+            <div class="card"><div class="step-num">2</div><h3>Tailored Plan</h3><p>Set clear, achievable steps matched to the learner’s pace and level.</p></div>
+            <div class="card"><div class="step-num">3</div><h3>Regular Sessions</h3><p>Engage in calm one-on-one sessions at Kavanur or online.</p></div>
+            <div class="card"><div class="step-num">4</div><h3>Progress Review</h3><p>Share practical updates and home-practice tips with parents.</p></div>
           </div>
         </div>
       </section>
@@ -1155,7 +528,6 @@
       </section>
     </div>
 
-    <!-- TRAINING -->
     <div id="page-training" class="page-view">
       <section class="page-banner">
         <div class="container">
@@ -1170,9 +542,7 @@
             <div>
               <span class="section-label">Program Highlights</span>
               <h2 style="color: var(--primary); margin-bottom: 1rem;">Built for +2 Graduates</h2>
-              <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                Created with a custom syllabus at Mind Matters, this course equips +2 graduates with practical methods to support students experiencing learning difficulties.
-              </p>
+              <p style="color: var(--text-muted); margin-bottom: 1rem;">Created with a custom syllabus at Mind Matters, this course equips +2 graduates with practical methods to support students experiencing learning difficulties.</p>
               <ul class="check-list" style="margin-bottom: 1.5rem;">
                 <li>Understanding learning difficulties & learner profiles</li>
                 <li>Phonics, sound identification & reading fluency techniques</li>
@@ -1185,29 +555,16 @@
 
             <div class="panel">
               <h3 style="color: var(--primary); margin-bottom: 1rem;">Batch Format & Eligibility</h3>
-              <div class="value-item" style="margin-bottom: 1rem;">
-                <strong>Eligibility</strong>
-                <span>Open to +2 graduates and aspiring remedial educators.</span>
-              </div>
-              <div class="value-item" style="margin-bottom: 1rem;">
-                <strong>Offline Batch</strong>
-                <span>In-person classes at Mind Matters, Kavanur, Malappuram.</span>
-              </div>
-              <div class="value-item" style="margin-bottom: 1rem;">
-                <strong>Weekend Online Batch</strong>
-                <span>Convenient weekend online sessions.</span>
-              </div>
-              <div class="value-item">
-                <strong>Curriculum</strong>
-                <span>Custom, hands-on remedial teaching syllabus.</span>
-              </div>
+              <div class="value-item" style="margin-bottom: 1rem;"><strong>Eligibility</strong><span>Open to +2 graduates and aspiring remedial educators.</span></div>
+              <div class="value-item" style="margin-bottom: 1rem;"><strong>Offline Batch</strong><span>In-person classes at Mind Matters, Kavanur, Malappuram.</span></div>
+              <div class="value-item" style="margin-bottom: 1rem;"><strong>Weekend Online Batch</strong><span>Convenient weekend online sessions.</span></div>
+              <div class="value-item"><strong>Curriculum</strong><span>Custom, hands-on remedial teaching syllabus.</span></div>
             </div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- CONTACT -->
     <div id="page-contact" class="page-view">
       <section class="page-banner">
         <div class="container">
@@ -1222,39 +579,15 @@
             <div class="contact-info">
               <h3>Centre Details</h3>
               <p>Located along Trippanachi – Kavanour Road in Kavanur, Malappuram district.</p>
-
-              <div class="info-row">
-                <strong>Address</strong>
-                <span>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram District, Kerala 673639</span>
-              </div>
-
-              <div class="info-row">
-                <strong>Phone / WhatsApp</strong>
-                <span>+91 XXXXX XXXXX <em>(Add your official number)</em></span>
-              </div>
-
-              <div class="info-row">
-                <strong>Session Modes</strong>
-                <span>In-Person (Kavanur) & Online One-on-One</span>
-              </div>
-
-              <div class="info-row">
-                <strong>Schedule</strong>
-                <span>Monday – Saturday (By Appointment)</span>
-              </div>
+              <div class="info-row"><strong>Address</strong><span>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram District, Kerala 673639</span></div>
+              <div class="info-row"><strong>Phone / WhatsApp</strong><span>+91 XXXXX XXXXX <em>(Add your official number)</em></span></div>
+              <div class="info-row"><strong>Session Modes</strong><span>In-Person (Kavanur) & Online One-on-One</span></div>
+              <div class="info-row"><strong>Schedule</strong><span>Monday – Saturday (By Appointment)</span></div>
             </div>
 
             <form class="contact-form" id="inquiryForm">
-              <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" placeholder="Enter your name" required />
-              </div>
-
-              <div class="form-group">
-                <label for="phone">Phone / WhatsApp Number</label>
-                <input type="tel" id="phone" placeholder="+91 98765 43210" required />
-              </div>
-
+              <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" placeholder="Enter your name" required /></div>
+              <div class="form-group"><label for="phone">Phone / WhatsApp Number</label><input type="tel" id="phone" placeholder="+91 98765 43210" required /></div>
               <div class="form-group">
                 <label for="service">Service of Interest</label>
                 <select id="service" required>
@@ -1265,7 +598,6 @@
                   <option value="training">Remedial Teachers Training Course (+2 Graduates)</option>
                 </select>
               </div>
-
               <div class="form-group">
                 <label for="mode">Preferred Mode</label>
                 <select id="mode">
@@ -1274,12 +606,7 @@
                   <option value="Either / Not Sure">Either / Not Sure</option>
                 </select>
               </div>
-
-              <div class="form-group">
-                <label for="message">Message / Notes</label>
-                <textarea id="message" rows="4" placeholder="Share preferred days, grade/age, or brief details..."></textarea>
-              </div>
-
+              <div class="form-group"><label for="message">Message / Notes</label><textarea id="message" rows="4" placeholder="Share preferred days, grade/age, or brief details..."></textarea></div>
               <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
               <div class="form-status" id="formStatus"></div>
             </form>
@@ -1291,10 +618,7 @@
 
   <footer>
     <div class="footer-grid">
-      <div>
-        <h4>Mind Matters</h4>
-        <p>Learning Disability & Counselling Centre on Trippanachi – Kavanour Road, Kavanur, Malappuram, Kerala.</p>
-      </div>
+      <div><h4>Mind Matters</h4><p>Learning Disability & Counselling Centre on Trippanachi – Kavanour Road, Kavanur, Malappuram, Kerala.</p></div>
       <div>
         <h4>Quick Links</h4>
         <ul>
@@ -1305,10 +629,7 @@
           <li><a onclick="navigateTo('contact')">Contact & Booking</a></li>
         </ul>
       </div>
-      <div>
-        <h4>Location</h4>
-        <p>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram, Kerala 673639</p>
-      </div>
+      <div><h4>Location</h4><p>Commercial Complex (near Hairport & opp. Tiruppur Bazaar / Top Land),<br />Trippanachi – Kavanour Rd, Kavanur,<br />Malappuram, Kerala 673639</p></div>
     </div>
     <div class="footer-bottom">
       <div>© 2026 Mind Matters Learning Disability & Counselling Centre.</div>
@@ -1321,26 +642,16 @@
 
     function navigateTo(pageId, serviceFilter) {
       const targetPage = VALID_PAGES.includes(pageId) ? pageId : 'home';
-
       document.querySelectorAll('.page-view').forEach(view => {
         view.classList.toggle('active', view.id === 'page-' + targetPage);
       });
-
       document.querySelectorAll('nav a[data-page]').forEach(link => {
         link.classList.toggle('active', link.getAttribute('data-page') === targetPage);
       });
-
-      if (serviceFilter && targetPage === 'services') {
-        applyServiceFilter(serviceFilter);
-      }
-
-      if (window.location.hash !== '#' + targetPage) {
-        history.pushState({ page: targetPage }, '', '#' + targetPage);
-      }
-
+      if (serviceFilter && targetPage === 'services') applyServiceFilter(serviceFilter);
+      if (window.location.hash !== '#' + targetPage) history.pushState({ page: targetPage }, '', '#' + targetPage);
       const navMenu = document.getElementById('navMenu');
       if (navMenu) navMenu.classList.remove('open');
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1348,7 +659,6 @@
       document.querySelectorAll('#serviceFilterBar .filter-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
       });
-
       document.querySelectorAll('#servicesCardsGrid .card').forEach(card => {
         const category = card.getAttribute('data-category');
         card.style.display = (filter === 'all' || category === filter) ? 'flex' : 'none';
@@ -1366,9 +676,7 @@
     });
 
     document.querySelectorAll('#serviceFilterBar .filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyServiceFilter(btn.getAttribute('data-filter'));
-      });
+      btn.addEventListener('click', () => applyServiceFilter(btn.getAttribute('data-filter')));
     });
 
     document.querySelectorAll('#faqList .faq-q').forEach(qBtn => {
@@ -1386,7 +694,7 @@
       const serviceText = document.getElementById('service').selectedOptions[0]?.text || 'your enquiry';
       const modeText = document.getElementById('mode').value;
       const statusEl = document.getElementById('formStatus');
-      statusEl.textContent = `Thank you, ${name}! Your request for "${serviceText}" (${modeText}) is noted. Please reach out via phone/WhatsApp at the centre to confirm your slot.`;
+      statusEl.textContent = 'Thank you, ' + name + '! Your request for "' + serviceText + '" (' + modeText + ') is noted. Please reach out via phone/WhatsApp at the centre to confirm your slot.';
       statusEl.style.display = 'block';
       this.reset();
     });
@@ -1402,4 +710,13 @@
     }
   </script>
 </body>
-</html>
+</html>`;
+
+export default {
+  async fetch() {
+    return new Response(HTML_PAGE, {
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8" }
+    });
+  }
+};
